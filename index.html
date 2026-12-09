@@ -217,7 +217,15 @@
         </div>
     </div>
 
-    <!-- Modal Script -->
+      <!-- Modal Component -->
+    <div id="skillModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: #0f172a; border: 1px solid #334155; padding: 2rem; border-radius: 1.5rem; max-width: 400px; width: 100%; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+            <h3 id="modalTitle" style="font-size: 1.5rem; font-weight: bold; color: #60a5fa; margin-bottom: 1rem;">Skill Title</h3>
+            <p id="modalContent" style="color: #d1d5db; line-height: 1.6; margin-bottom: 1.5rem;">Skill description goes here.</p>
+            <button onclick="closeModal()" style="width: 100%; background: #2563eb; color: white; font-weight: bold; padding: 0.75rem; border-radius: 0.75rem; transition: background 0.2s;">Close</button>
+        </div>
+    </div>
+
     <script>
         const modal = document.getElementById('skillModal');
         const modalTitle = document.getElementById('modalTitle');
@@ -226,14 +234,12 @@
         function openModal(title, content) {
             modalTitle.innerText = title;
             modalContent.innerText = content;
-            modal.classList.remove('hidden');
-            // Prevent the background page from scrolling
+            modal.style.display = 'flex';
             document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
-            modal.classList.add('hidden');
-            // Re-enable scrolling
+            modal.style.display = 'none';
             document.body.style.overflow = 'auto';
         }
     </script>
