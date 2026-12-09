@@ -203,3 +203,47 @@
             <div class="flex flex-col md:flex-row justify-center gap-6 items-center">
                 <a href="mailto:ianreilly1994@gmail.com" class="text-xl font-semibold hover:text-blue-400 transition">ianreilly1994@gmail.com</a>
                 <span class="
+
+                        <!-- Modal Component -->
+    <div id="skillModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <!-- Backdrop (Clicking this closes the modal) -->
+        <div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="bg-slate-900 border border-slate-700 p-8 rounded-3xl max-w-md w-full relative z-10 shadow-2xl">
+            <h3 id="modalTitle" class="text-2xl font-bold mb-4 text-blue-400">Skill Title</h3>
+            <p id="modalContent" class="text-slate-300 leading-relaxed mb-8">Skill description goes here.</p>
+            <button onclick="closeModal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition">Close</button>
+        </div>
+    </div>
+
+    <!-- Modal Script -->
+    <script>
+        const modal = document.getElementById('skillModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalContent = document.getElementById('modalContent');
+
+        /**
+         * Opens the modal and populates it with the specific skill data
+         * @param {string} title - The name of the skill
+         * @param {string} content - The detailed description
+         */
+        function openModal(title, content) {
+            modalTitle.innerText = title;
+            modalContent.innerText = content;
+            modal.classList.remove('hidden');
+            // Prevent the background page from scrolling while the modal is open
+            document.body.style.overflow = 'hidden';
+        }
+
+        /**
+         * Closes the modal and re-enables page scrolling
+         */
+        function closeModal() {
+            modal.classList.add('hidden');
+            // Re-enable scrolling
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
