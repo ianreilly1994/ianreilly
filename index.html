@@ -48,7 +48,7 @@
         </div>
     </header>
 
-    <!-- About Section -->
+        <!-- About Section -->
     <section id="about" class="py-20 bg-slate-900/50 border-y border-slate-800">
         <div class="max-w-5xl mx-auto px-6">
             <h2 class="text-3xl font-bold mb-8">About Me</h2>
@@ -81,7 +81,7 @@
         </div>
     </section>
 
-    <!-- Tools of the Trade Section -->
+        <!-- Tools of the Trade Section -->
     <section id="tools" class="py-20 bg-slate-900/30 border-y border-slate-800 px-6">
         <div class="max-w-5xl mx-auto text-center">
             <h2 class="text-3xl font-bold mb-12">Tools of the Trade</h2>
@@ -102,7 +102,7 @@
         </div>
     </section>
 
-       <!-- Skills Section -->
+    <!-- Skills Section -->
     <section id="skills" class="py-20 px-6">
         <div class="max-w-5xl mx-auto">
             <h2 class="text-3xl font-bold mb-12 text-center">Core Expertise</h2>
@@ -144,7 +144,7 @@
         </div>
     </section>
 
-    <!-- Experience Section -->
+        <!-- Experience Section -->
     <section id="experience" class="py-20 bg-slate-900/30 border-y border-slate-800 px-6">
         <div class="max-w-5xl mx-auto">
             <h2 class="text-3xl font-bold mb-12">Professional Experience</h2>
@@ -172,9 +172,9 @@
                     <p class="text-slate-400 mb-4">Square Egg Entertainment, Phoenix, AZ</p>
                     <ul class="list-disc ml-5 text-slate-300 space-y-1 text-sm">
                         <li>Manage high-stakes audio-visual systems for live events, ensuring peak performance and high-quality production.</li>
-                        <li>Collaborate directly with production teams to design and execute staging, lighting, and sound configurations.</li>
-                        <li>Perform proactive maintenance on A/V systems to maximize reliability and eliminate potential downtime during live performances.</li>
-                        <li>Lead post-event evaluations to identify technical improvements and enhance client satisfaction.</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>Collaborate directly with production teams to design and execute staging, lighting, and sound configurations.</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>Perform proactive maintenance on A/V systems to maximize reliability and eliminate potential downtime during live performances.</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>Lead post-event evaluations to identify technical improvements and enhance client satisfaction.</li>
                     </ul>
                 </div>
                 <div class="relative pl-8 border-l border-slate-700">
@@ -202,41 +202,44 @@
             <p class="text-slate-400 mb-8">I am always open to discussing new opportunities, technical collaborations, or A/V projects.</p>
             <div class="flex flex-col md:flex-row justify-center gap-6 items-center">
                 <a href="mailto:ianreilly1994@gmail.com" class="text-xl font-semibold hover:text-blue-400 transition">ianreilly1994@gmail.com</a>
-                <span class="
+                <span class="hidden md:block text-slate-700">|</span>
+                <a href="tel:6024652695" class="text-xl font-semibold hover:text-blue-400 transition">(602)-465-2695</a>
+            </div>
+            <div class="mt-12 pt-8 border-t border-slate-800">
+                <a href="resume_print.html" download class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold transition">Download Full Resume</a>
+            </div>
+        </div>
+    </section>
 
     <!-- Modal Component -->
     <div id="skillModal" class="fixed inset-0 z-[9999] hidden flex items-center justify-center p-4">
         <!-- Backdrop: This covers the whole screen and handles the "click outside to close" -->
         <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModal()"></div>
-    
-
-    <!-- Modal Component (This will be moved by JS) -->
-    <div id="skillModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);">
-        <div style="background: #0f172a; border: 1px solid #334155; padding: 2rem; border-radius: 1.5rem; max-width: 400px; width: 100%; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
-            <h3 id="modalTitle" style="font-size: 1.5rem; font-weight: bold; color: #60a5fa; margin-bottom: 1rem;">Skill Title</h3>
-            <p id="modalContent" style="color: #d1d5db; line-height: 1.6; margin-bottom: 1.5rem;">Skill description goes here.</p>
-            <button onclick="closeModal()" style="width: 100%; background: #2563eb; color: white; font-weight: bold; padding: 0.75rem; border-radius: 0.75rem; transition: background 0.2s;">Close</button>
+        
+        <!-- Modal Content: This sits on top of the backdrop -->
+        <div class="relative z-[10000] bg-slate-900 border border-slate-700 p-8 rounded-3xl max-w-md w-full shadow-2xl">
+            <h3 id="modalTitle" class="text-2xl font-bold mb-4 text-blue-400">Skill Title</h3>
+            <p id="modalContent" class="text-slate-300 leading-relaxed mb-8">Skill description goes here.</p>
+            <button onclick="closeModal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition">Close</button>
         </div>
     </div>
 
     <script>
-        // This script "teleports" the modal out of any parent containers 
-        // and places it directly into the body so it can't be broken by CSS.
         const modal = document.getElementById('skillModal');
-        document.body.appendChild(modal);
-
         const modalTitle = document.getElementById('modalTitle');
         const modalContent = document.getElementById('modalContent');
 
         function openModal(title, content) {
             modalTitle.innerText = title;
             modalContent.innerText = content;
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
         }
 
         function closeModal() {
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto';
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
         }
     </script>
+</body>
+</html>
