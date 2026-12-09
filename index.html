@@ -29,7 +29,7 @@
                 <a href="#experience" class="hover:text-blue-400 transition">Experience</a>
                 <a href="#contact" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">Contact</a>
             </div>
-        </nav>
+        </div>
     </nav>
 
     <!-- Hero Section -->
@@ -74,7 +74,7 @@
                 <!-- Cert 2 -->
                 <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition">
                     <div class="flex justify-between items-start mb-4">
-                        <h3 class="text-xl font-bold text-blue-400">Generative+AI: Prompt Engineering</h3>
+                        <h3 class="text-xl font-bold text-blue-400">Generative AI: Prompt Engineering</h3>
                         <span class="bg-blue-900/30 text-blue-400 text-xs font-bold px-2 py-1 rounded border border-blue-500/30">VERIFIED</span>
                     </div>
                     <p class="text-slate-400 text-sm">Issued by: <span class="text-slate-200">IBM</span></p>
@@ -92,7 +92,7 @@
                     <span class="text-xl font-bold text-blue-400">Linux</span>
                 </div>
                 <div class="px-8 py-4 bg-slate-900 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition">
-                    <span class="text-xl font-bold text-blue-400">SQL (Google)</span>
+                    <span class="text-xl font-bold text-blue-400">SQL</span>
                 </div>
             </div>
         </div>
@@ -110,7 +110,7 @@
                 </div>
                 <div onclick="openModal('A/V Integration', 'Specialized in operating audio-visual equipment for live events, ensuring optimal performance and quality. Includes production team collaboration for staging, lighting, and regular system maintenance.')" class="p-6 bg-slate-900 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition cursor-pointer group">
                     <h3 class="font-bold text-blue-400 mb-2">A/V Systems</h3>
-                    <p class="text-sm text-slate-400">Live Events</p>
+                    <p class="text-sm text-slate-400">Live Events and Digital Cinema</p>
                 </div>
                 <div onclick="openModal('Hardware Support', 'Proven track record in level 2 troubleshooting of complex hardware issues. Skilled in hardware installation, repair, and maintenance for seamless operations during film presentations and live events.')" class="p-6 bg-slate-900 border border-slate-800 rounded-2xl hover:border-blue-500/50 transition cursor-pointer group">
                     <h3 class="font-bold text-blue-400 mb-2">Hardware</h3>
@@ -209,4 +209,31 @@
     </section>
 
     <!-- Modal Component -->
-    <div id="skillModal" class="fixed inset-0 z-[100] hidden flex items-center justify-
+    <div id="skillModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
+        <div class="bg-slate-900 border border-slate-700 p-8 rounded-3xl max-w-md w-full relative z-10 shadow-2xl">
+            <h3 id="modalTitle" class="text-2xl font-bold mb-4 text-blue-400">Skill Title</h3>
+            <p id="modalContent" class="text-slate-300 leading-relaxed mb-8">Skill description goes here.</p>
+            <button onclick="closeModal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('skillModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalContent = document.getElementById('modalContent');
+
+        function openModal(title, content) {
+            modalTitle.innerText = title;
+            modalContent.innerText = content;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        }
+    </script>
+</body>
+</html>
