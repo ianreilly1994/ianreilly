@@ -217,8 +217,8 @@
         </div>
     </div>
 
-      <!-- Modal Component -->
-    <div id="skillModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 20px;">
+    <!-- Modal Component (This will be moved by JS) -->
+    <div id="skillModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);">
         <div style="background: #0f172a; border: 1px solid #334155; padding: 2rem; border-radius: 1.5rem; max-width: 400px; width: 100%; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
             <h3 id="modalTitle" style="font-size: 1.5rem; font-weight: bold; color: #60a5fa; margin-bottom: 1rem;">Skill Title</h3>
             <p id="modalContent" style="color: #d1d5db; line-height: 1.6; margin-bottom: 1.5rem;">Skill description goes here.</p>
@@ -227,7 +227,11 @@
     </div>
 
     <script>
+        // This script "teleports" the modal out of any parent containers 
+        // and places it directly into the body so it can't be broken by CSS.
         const modal = document.getElementById('skillModal');
+        document.body.appendChild(modal);
+
         const modalTitle = document.getElementById('modalTitle');
         const modalContent = document.getElementById('modalContent');
 
@@ -243,5 +247,3 @@
             document.body.style.overflow = 'auto';
         }
     </script>
-</body>
-</html>
